@@ -6,11 +6,13 @@ from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 from fastapi.testclient import TestClient
 
+import backend.main as main_module
+
 from backend.main import app
 from backend.database import Base, get_db
 
 
-# Separate temporary SQLite test database
+# Temporary SQLite test database
 SQLALCHEMY_DATABASE_URL = "sqlite://"
 
 test_engine = create_engine(
@@ -27,7 +29,8 @@ TestingSessionLocal = sessionmaker(
 
 
 @pytest.fixture
-def client():
+def client(monkeypatch):
+
     Base.metadata.create_all(bind=test_engine)
 
     def override_get_db():
@@ -38,6 +41,13 @@ def client():
             db.close()
 
     app.dependency_overrides[get_db] = override_get_db
+
+    # Disable PostgreSQL table creation during tests
+    monkeypatch.setattr(
+        main_module,
+        "create_tables",
+        lambda: None
+    )
 
     with TestClient(app) as test_client:
         yield test_client

@@ -11,6 +11,13 @@ jobs:
   test:
     runs-on: ubuntu-latest
 
+    env:
+      DB_HOST: localhost
+      DB_PORT: "5432"
+      DB_NAME: test_database
+      DB_USER: test_user
+      DB_PASSWORD: test_password
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
