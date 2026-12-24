@@ -17,8 +17,19 @@ jobs:
       DB_NAME: test_database
       DB_USER: test_user
       DB_PASSWORD: test_password
-      JWT_SECRET_KEY: ci-test-secret-key-only-for-github-actions-123456789
 
+      JWT_SECRET_KEY: ci-test-jwt-secret-key-only
+      JWT_ALGORITHM: HS256
+      ACCESS_TOKEN_EXPIRE_MINUTES: "30"
+
+      GEMINI_API_KEY: ci-dummy-gemini-key
+
+      GITHUB_CLIENT_ID: ci-dummy-client-id
+      GITHUB_CLIENT_SECRET: ci-dummy-client-secret
+      GITHUB_REDIRECT_URI: http://localhost:8000/auth/github/callback
+      GITHUB_TOKEN_ENCRYPTION_KEY: 7C25CXKjM1_6YgrCGl0UktoKMRN4a4EzXLnuQmuDLHg=
+
+      SESSION_SECRET_KEY: ci-test-session-secret-key
 
     steps:
       - name: Checkout code
