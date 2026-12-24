@@ -17,6 +17,8 @@ jobs:
       DB_NAME: test_database
       DB_USER: test_user
       DB_PASSWORD: test_password
+      JWT_SECRET_KEY: ci-test-secret-key-only-for-github-actions-123456789
+
 
     steps:
       - name: Checkout code
